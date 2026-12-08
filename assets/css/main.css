@@ -339,8 +339,8 @@ tfoot td { padding-top: .6rem; border: 0; font-size: .8125rem; color: var(--ink-
 .dir-row { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.4fr) minmax(0, .9fr); gap: var(--gap); align-items: baseline; padding: 1.6rem 0; border-top: 1px solid var(--rule); text-decoration: none; }
 .dir-row::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 a.dir-row:hover::before, a.dir-row:focus-visible::before { transform: scaleX(1); }
-.dir-row__identity { display: flex; align-items: center; gap: .75rem; min-width: 0; }
-.dir-row__icon { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; object-fit: contain; }
+.dir-row__identity { display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: .75rem; white-space: nowrap; }
+.dir-row__icon { width: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); height: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); object-fit: contain; }
 .dir-row__label { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; transition: transform .35s var(--ease); }
 a.dir-row:hover .dir-row__label { transform: translateX(.6rem); }
 .dir-row__desc { color: var(--ink-soft); font-size: .9375rem; }

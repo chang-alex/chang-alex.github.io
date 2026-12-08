@@ -13,7 +13,7 @@
 
 - label: "Spotify"
   url: "https://open.spotify.com/user/ayb9o8bjk3dsv7876i2fpdqm8"
-  handle: "Alex Chang"
+  handle: ""
   description: "Music and playlists."
 
 - label: "Instagram"
@@ -23,7 +23,7 @@
 
 - label: "Strava"
   url: "https://www.strava.com/athletes/45453012"
-  handle: "@Alex Chang"
+  handle: ""
   description: "Running and lifting activities."
 
 - label: "GitHub"
