@@ -1,0 +1,9 @@
+<ul class="inline-links">
+  {%- for l in site.data.links %}
+    {%- if l.url and l.url != "" %}
+  <li><a href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}<span class="sr">{% unless l.url contains "mailto:" %} (opens in a new tab){% endunless %}</span></a></li>
+    {%- elsif site.show_placeholders %}
+  <li><span class="placeholder" title="Add this URL in _data/links.yml">{{ l.label }}</span></li>
+    {%- endif %}
+  {%- endfor %}
+</ul>

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Interactive preview panel. Params: item (a project), link (true = panel links to the project),
+  zoom (true = panel opens a zoomable poster viewer), lazy (true = lazy-load).
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- if include.link -%}
+<a class="preview" href="{{ item.url | relative_url }}" data-preview data-scrub aria-label="Open project: {{ item.title }}">
+{%- elsif include.zoom -%}
+<a class="preview preview--zoomable" href="{{ item.previews[0].src | relative_url }}" data-preview data-zoomable aria-label="Enlarge preview: {{ item.previews[0].label }}">
+{%- else -%}
+<div class="preview" data-preview>
+{%- endif %}
+  {%- for p in item.previews %}
+  <img class="preview__img{% if forloop.first %} is-active{% endif %}" src="{{ p.src | relative_url }}" alt="{{ p.alt }}" data-label="{{ p.label }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}{% if include.lazy %} loading="lazy"{% endif %} decoding="async">
+  {%- endfor %}
+  <span class="preview__bar" aria-hidden="true">
+    <span class="preview__label">{{ item.previews[0].label }}</span>
+    <span class="preview__ticks">{% for p in item.previews %}<i{% if forloop.first %} class="is-active"{% endif %}></i>{% endfor %}</span>
+    <span class="preview__open">{% if include.link %}Open project{% elsif include.zoom %}Enlarge poster{% endif %}</span>
+  </span>
+{%- if include.link or include.zoom -%}
+</a>
+{%- else -%}
+</div>
+{%- endif -%}

@@ -1,0 +1,38 @@
+---
+layout: default
+title: Education
+permalink: /education/
+---
+{%- assign edu = site.data.education -%}
+<div class="split section--top education-page">
+  <aside class="rail education-rail">
+    <h1 class="rail-title">Education</h1>
+    <h2 class="education-school">{{ edu.institution }}</h2>
+    <p class="meta">{{ edu.school }}</p>
+    <p class="education-degree">{{ edu.degree }}</p>
+    <p class="education-degree">{{ edu.majors }}</p>
+    <p class="education-certificate">{{ edu.certificate }}</p>
+    <dl class="education-facts">
+      <div>
+        <dt>Expected graduation</dt>
+        <dd>{{ edu.expected_graduation }}</dd>
+      </div>
+    </dl>
+  </aside>
+
+  <div class="main-col education-main">
+    <p class="education-intro">Selected areas of study across economics, finance, mathematics, and engineering.</p>
+    <div class="education-areas">
+    {%- for area in edu.areas %}
+      <section class="education-area reveal">
+        <h2 class="education-area__title">{{ area.name }}</h2>
+        <ul class="education-concepts">
+          {%- for concept in area.concepts %}
+          <li>{{ concept }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+    {%- endfor %}
+    </div>
+  </div>
+</div>

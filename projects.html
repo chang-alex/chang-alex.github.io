@@ -1,0 +1,30 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+{%- assign projects = site.projects | sort: "order" -%}
+{%- assign all_tags = projects | map: "tags" | join: "," | split: "," | uniq | sort -%}
+<div class="split section--top">
+  <aside class="rail">
+    <h1 class="rail-title">Projects</h1>
+    <p class="meta">{{ projects.size }} projects, academic</p>
+    <p class="meta list-lead">Filter by subject or method</p>
+    <ul class="filter" data-filter>
+      <li><a href="{{ '/projects/' | relative_url }}#all" data-tag="all" aria-current="true">All</a></li>
+      {%- for t in all_tags %}
+      <li><a href="{{ '/projects/' | relative_url }}#{{ t | slugify }}" data-tag="{{ t | slugify }}">{{ t }}</a></li>
+      {%- endfor %}
+    </ul>
+    <p class="meta" data-count aria-live="polite"></p>
+  </aside>
+
+  <div class="main-col projects projects--index">
+    <p class="work-intro">Academic projects from classes at Northwestern University. Click to zoom, or open a project for its research question, methods, and findings.</p>
+    {%- for item in projects %}
+      {%- assign n = forloop.index -%}
+      {%- capture num %}{% if n < 10 %}0{% endif %}{{ n }}{% endcapture %}
+      {% include project-item.html item=item num=num lazy=forloop.last %}
+    {%- endfor %}
+  </div>
+</div>

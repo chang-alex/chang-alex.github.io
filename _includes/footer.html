@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="f-id">
+        <p class="nav-label">{{ site.data.profile.name }}</p>
+        <p class="meta">{{ site.data.profile.affiliation }}</p>
+        <p class="meta">Last updated {{ site.time | date: "%B %-d, %Y" }} <span aria-hidden="true">·</span> © {{ site.data.profile.name }}, {{ site.time | date: "%Y" }}</p>
+      </div>
+      <nav class="f-col f-pages" aria-label="Footer">
+        <p class="meta f-head">Pages</p>
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+          <li><a href="{{ '/experience/' | relative_url }}">Experience</a></li>
+          <li><a href="{{ '/education/' | relative_url }}">Education</a></li>
+          <li><a href="{{ '/projects/' | relative_url }}">Projects</a></li>
+          <li><a href="{{ '/elsewhere/' | relative_url }}">Elsewhere</a></li>
+        </ul>
+      </nav>
+      <div class="f-col f-links">
+        <p class="meta f-head">Elsewhere</p>
+        <ul>
+          {%- for l in site.data.links %}
+            {%- if l.url and l.url != "" %}
+          <li><a href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a></li>
+            {%- elsif site.show_placeholders %}
+          <li><span class="placeholder">{{ l.label }}</span></li>
+            {%- endif %}
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="f-col f-tools">
+        <p class="meta f-head">Page</p>
+        <ul>
+          <li><button class="text-btn" type="button" data-theme-toggle aria-label="Switch between light and dark appearance">Appearance</button></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

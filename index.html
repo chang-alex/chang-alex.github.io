@@ -1,0 +1,68 @@
+---
+layout: default
+title: Home
+permalink: /
+---
+{%- assign p = site.data.profile -%}
+
+<figure class="home-banner">
+  <picture>
+    <source type="image/webp" srcset="{{ p.home_image.webp | relative_url }}">
+    <img src="{{ p.home_image.src | relative_url }}" width="2200" height="1467" fetchpriority="high" alt="{{ p.home_image.alt }}">
+  </picture>
+</figure>
+
+<section class="hero grid">
+  <div class="hero__text">
+    <h1 class="hero__name">{{ p.name }}</h1>
+    <p class="statement">{{ p.statement }}</p>
+    <div class="hero__links">
+      {% include links-inline.html %}
+    </div>
+  </div>
+</section>
+
+<nav class="home-nav" aria-label="Explore the site">
+  <ul class="home-nav__list">
+    <li><a class="home-index-row" href="{{ '/about/' | relative_url }}">
+      <span class="home-index-row__number" aria-hidden="true">01</span>
+      <span class="home-index-row__content">
+        <span class="home-index-row__title">About</span>
+        <span class="home-index-row__desc">Background and perspective</span>
+      </span>
+      <span class="home-index-row__arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="home-index-row" href="{{ '/experience/' | relative_url }}">
+      <span class="home-index-row__number" aria-hidden="true">02</span>
+      <span class="home-index-row__content">
+        <span class="home-index-row__title">Experience</span>
+        <span class="home-index-row__desc">Professional experience</span>
+      </span>
+      <span class="home-index-row__arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="home-index-row" href="{{ '/education/' | relative_url }}">
+      <span class="home-index-row__number" aria-hidden="true">03</span>
+      <span class="home-index-row__content">
+        <span class="home-index-row__title">Education</span>
+        <span class="home-index-row__desc">Areas of study</span>
+      </span>
+      <span class="home-index-row__arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="home-index-row" href="{{ '/projects/' | relative_url }}">
+      <span class="home-index-row__number" aria-hidden="true">04</span>
+      <span class="home-index-row__content">
+        <span class="home-index-row__title">Projects</span>
+        <span class="home-index-row__desc">Research and coursework</span>
+      </span>
+      <span class="home-index-row__arrow" aria-hidden="true">→</span>
+    </a></li>
+    <li><a class="home-index-row" href="{{ '/elsewhere/' | relative_url }}">
+      <span class="home-index-row__number" aria-hidden="true">05</span>
+      <span class="home-index-row__content">
+        <span class="home-index-row__title">Elsewhere</span>
+        <span class="home-index-row__desc">Profiles and contact</span>
+      </span>
+      <span class="home-index-row__arrow" aria-hidden="true">→</span>
+    </a></li>
+  </ul>
+</nav>

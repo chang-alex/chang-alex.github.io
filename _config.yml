@@ -1,0 +1,26 @@
+# Site settings ----------------------------------------------------------
+title: "Alex Chang"
+description: "Alex Chang, Northwestern University. Professional experience, education, projects, and links."
+url: "https://chang-alex.github.io"
+baseurl: ""
+lang: en
+
+# While true, anything marked as a placeholder (empty link URLs, sample experience
+# entries) is visible so you can see where your content goes. Set to false
+# before sharing the site and those items disappear.
+show_placeholders: false
+
+# Projects live in the _projects folder, one markdown file each.
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# No theme and no plugins: plain Jekyll, built natively by GitHub Pages.
+markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

@@ -1,0 +1,22 @@
+{%- comment -%} One experience entry. Param: e {%- endcomment -%}
+{%- assign e = include.e -%}
+{%- if e.placeholder and site.show_placeholders != true -%}{%- else -%}
+<div class="entry{% if e.placeholder %} is-ph{% endif %}">
+  <div class="entry__head">
+    <h3 class="entry__org">{% if e.org contains "PLACEHOLDER" %}<span class="ph">{{ e.org }}</span>{% else %}{{ e.org }}{% endif %}</h3>
+    {% if e.dates %}
+    <p class="entry__dates">{% if e.dates contains "PLACEHOLDER" %}<span class="ph">{{ e.dates }}</span>{% else %}{{ e.dates }}{% endif %}</p>
+    {% endif %}
+  </div>
+  {% if e.role %}
+  <p class="entry__role">{% if e.role contains "PLACEHOLDER" %}<span class="ph">{{ e.role }}</span>{% else %}{{ e.role }}{% endif %}</p>
+  {% endif %}
+  {%- if e.points %}
+  <ul class="entry__points">
+    {%- for pt in e.points %}
+    <li>{% if pt contains "PLACEHOLDER" %}<span class="ph">{{ pt }}</span>{% else %}{{ pt }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>
+{%- endif -%}

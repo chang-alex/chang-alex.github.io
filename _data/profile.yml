@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────────────────────
+#  Edit the text between the quotation marks. Anything that starts
+#  with PLACEHOLDER is a reminder to replace it with your own words.
+# ─────────────────────────────────────────────────────────────
+name: "Alex Chang"
+affiliation: "Northwestern University"
+
+# The large sentence at the top of the homepage. The default only describes
+# the work on this site; rewrite it in your own voice whenever you like.
+statement: "Incoming Associate at Boston Consulting Group in Chicago, and a senior at Northwestern University studying applied mathematics, economics, and managerial analytics."
+
+home_image:
+  src: "/assets/images/lake-louise.jpg"
+  webp: "/assets/images/lake-louise.webp"
+  alt: "Lake Louise beneath surrounding mountains, with canoes on the turquoise water."
+
+photo:
+  src: "/assets/images/alex.jpeg"
+  webp: "/assets/images/alex.webp"
+  alt: "Alex Chang standing on a lawn at sunset, holding a golden dog, with the ocean behind him."

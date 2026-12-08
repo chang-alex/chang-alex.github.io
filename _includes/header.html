@@ -1,0 +1,36 @@
+{%- assign u = page.url -%}
+<header class="site-header" id="top">
+  <div class="wrap">
+    <div class="header-grid">
+      <a class="nav-item brand" href="{{ '/' | relative_url }}"{% if u == '/' %} aria-current="page"{% endif %}>
+        <span class="nav-label">{{ site.data.profile.name }}: Home</span>
+        <span class="nav-sub">{{ site.data.profile.affiliation }}</span>
+      </a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a class="nav-item" href="{{ '/about/' | relative_url }}"{% if u == '/about/' %} aria-current="page"{% endif %}>
+          <span class="nav-label">About</span>
+          <span class="nav-sub">Background</span>
+        </a>
+        <a class="nav-item" href="{{ '/experience/' | relative_url }}"{% if u == '/experience/' %} aria-current="page"{% endif %}>
+          <span class="nav-label">Experience</span>
+          <span class="nav-sub">Professional experience</span>
+        </a>
+        <a class="nav-item" href="{{ '/education/' | relative_url }}"{% if u == '/education/' %} aria-current="page"{% endif %}>
+          <span class="nav-label">Education</span>
+          <span class="nav-sub">Areas of study</span>
+        </a>
+        <a class="nav-item" href="{{ '/projects/' | relative_url }}"{% if u contains '/projects/' %} aria-current="page"{% endif %}>
+          <span class="nav-label">Projects</span>
+          <span class="nav-sub">{{ site.projects.size }} projects</span>
+        </a>
+        <a class="nav-item" href="{{ '/elsewhere/' | relative_url }}"{% if u == '/elsewhere/' %} aria-current="page"{% endif %}>
+          <span class="nav-label">Elsewhere</span>
+          <span class="nav-sub">{{ site.data.links.size }} links</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>

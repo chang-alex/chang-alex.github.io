@@ -1,0 +1,33 @@
+---
+layout: default
+title: Experience
+permalink: /experience/
+---
+{%- assign experience = site.data.experience.experience -%}
+{%- assign want = "Email,LinkedIn,GitHub" | split: "," -%}
+<div class="split experience-page">
+  <aside class="rail">
+    <h1 class="rail-title">Experience</h1>
+  </aside>
+
+  <div class="main-col">
+    <article class="doc" aria-label="Professional experience of {{ site.data.profile.name }}">
+      <header class="doc-head">
+        <p class="doc-name">{{ site.data.profile.name }}</p>
+        <p class="doc-contact">
+          <span>{{ site.data.profile.affiliation }}</span>
+          {%- for l in site.data.links %}
+            {%- if want contains l.label and l.url and l.url != "" %}
+          <a href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{{ l.label }}</a>
+            {%- endif %}
+          {%- endfor %}
+        </p>
+      </header>
+
+      <section class="doc-sec reveal" aria-labelledby="experience">
+        <h2 id="experience">Professional experience</h2>
+        <div class="doc-body">{% for e in experience %}{% include entry.html e=e %}{% endfor %}</div>
+      </section>
+    </article>
+  </div>
+</div>

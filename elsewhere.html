@@ -1,0 +1,41 @@
+---
+layout: default
+title: Elsewhere
+permalink: /elsewhere/
+---
+<div class="split section--top">
+  <aside class="rail">
+    <h1 class="rail-title">Elsewhere</h1>
+    <p class="meta">{{ site.data.links.size }} places online</p>
+  </aside>
+  <div class="main-col">
+    <p class="work-intro">Where to find me.</p>
+    <ul class="directory">
+      {%- for l in site.data.links %}
+        {%- if l.url and l.url != "" %}
+      <li class="reveal"><a class="dir-row" href="{{ l.url }}"{% unless l.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>
+        <span class="dir-row__identity">
+          {%- if l.label == "Email" %}
+          <svg class="dir-row__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          {%- else %}
+          <img class="dir-row__icon" src="{{ '/assets/icons/' | append: l.label | downcase | append: '.png' | relative_url }}" alt="" loading="lazy" decoding="async">
+          {%- endif %}
+          <span class="dir-row__label">{{ l.label }}</span>
+        </span>
+        <span class="dir-row__desc">{{ l.description }}</span>
+        <span class="dir-row__handle">{{ l.handle }}</span>
+        {%- unless l.url contains "mailto:" %}<span class="sr">(opens in a new tab)</span>{% endunless %}
+      </a></li>
+        {%- elsif site.show_placeholders %}
+      <li class="reveal"><div class="dir-row is-ph">
+        <span class="dir-row__label">{{ l.label }}</span>
+        <span class="dir-row__desc">{{ l.description }}</span>
+        <span class="dir-row__handle">Add the URL in _data/links.yml</span>
+      </div></li>
+        {%- endif %}
+      {%- endfor %}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────
+#  Your online presence, shown in this order on the Elsewhere page.
+#  • url:         leave "" until you have it (see show_placeholders in _config.yml)
+#  • handle:      the short text shown on the right, e.g. "@yourname"
+#  • description: one plain line about what people will find there
+#  • To add a link, copy a block. To remove one, delete its block.
+#  • For email, write the url as  mailto:you@example.com
+# ─────────────────────────────────────────────────────────────
+- label: "LinkedIn"
+  url: "https://www.linkedin.com/in/alexchang2027/"
+  handle: ""
+  description: "Professional profile and work history."
+
+- label: "Spotify"
+  url: "https://open.spotify.com/user/ayb9o8bjk3dsv7876i2fpdqm8"
+  handle: "Alex Chang"
+  description: "Music and playlists."
+
+- label: "Instagram"
+  url: "https://www.instagram.com/aexchng/"
+  handle: "@aexchng"
+  description: "Personal photos and updates."
+
+- label: "Strava"
+  url: "https://www.strava.com/athletes/45453012"
+  handle: "@Alex Chang"
+  description: "Running and lifting activities."
+
+- label: "GitHub"
+  url: "https://github.com/chang-alex"
+  handle: "@chang-alex"
+  description: "Code and repositories."
+
+- label: "Email"
+  url: "mailto:aechang@u.northwestern.edu"
+  handle: "aechang@u.northwestern.edu"
+  description: "The best way to reach me."

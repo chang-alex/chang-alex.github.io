@@ -1,0 +1,28 @@
+
+# Professional experience summaries.
+experience:
+  - org: "Boston Consulting Group (BCG), Chicago, IL"
+    role: "Incoming Associate"
+    dates: "Starting Fall 2027"
+    points:
+      - "Joining a global management consulting firm advising organizations on strategy, transformation, and digital innovation."
+  - org: "KPMG, Chicago, IL"
+    role: "Deal Advisory and Strategy Analytics Intern"
+    dates: "June-August 2026"
+    points:
+      - "Built data-driven analyses and financial databooks for private equity transactions, supporting buy-side and sell-side due diligence."
+  - org: "The Venetian Resort, Las Vegas, NV"
+    role: "Business Intelligence Intern"
+    dates: "June-August 2025"
+    points:
+      - "Applied SQL and Tableau analytics to identify revenue growth and customer loyalty opportunities, presenting strategic recommendations to executive leadership."
+  - org: "180 Degrees Consulting, Evanston, IL"
+    role: "Consulting Analyst"
+    dates: "January-March 2025"
+    points:
+      - "Led nonprofit consulting analysis using volunteer engagement data to develop targeted recruitment and retention strategies."
+  - org: "ProPair, San Carlos, CA"
+    role: "Business Intelligence Intern"
+    dates: "June-August 2024"
+    points:
+      - "Developed SQL dashboards to evaluate lead-scoring performance and analyzed market expansion opportunities using mortgage and interest rate trends."
